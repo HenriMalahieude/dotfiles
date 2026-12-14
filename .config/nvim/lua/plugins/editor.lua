@@ -146,6 +146,9 @@ return {
 						text_align = "left"
 					},
 				},
+                custom_filter = function(buf_number, buf_numbers)
+                    return vim.bo[buf_number].buftype ~= 'terminal'; --ignore the terminal
+                end,
 			},
 		}
 	},

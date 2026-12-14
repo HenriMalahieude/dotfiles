@@ -58,6 +58,13 @@ vim.api.nvim_create_autocmd({ "TextYankPost" }, { --Shamelessly stolen from TheP
     end
 })
 
+--Disallow switching off of terminal, must exit out
+vim.api.nvim_create_autocmd("TermOpen", {
+    callback = function()
+        vim.wo.winfixbuf = true
+    end,
+})
+
 function map(mode, lhs, rhs, opts)
     local options = {noremap = true}
     if opts then
