@@ -1,16 +1,38 @@
 return {
 	{
-		"HenriMalahieude/xterm-tmux.nvim",
+		"HenriMalahieude/tmux-colors.nvim",
 		lazy = false,
 		priority = 1000,
 		opts = {
 			terminal_colors=true, --I don't think this works :skull:
 		},
 		config = function(_, opts)
-			require("xterm-tmux").setup(opts)
+			require("tmux-colors").setup(opts)
 			vim.cmd [[colorscheme tmux-system]]
 		end,
 	},
+
+    { --Better highlighting support for non-standard languages
+        --Don't forget to install tree-sitter-cli
+        'nvim-treesitter/nvim-treesitter',
+        lazy = false,
+        branch = "main",
+        build = ':TSUpdate',
+        config = function()
+            require("nvim-treesitter").install({"zig", "latex", "bibtex", "asm"})
+
+            vim.wo.foldmethod = "expr"
+            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo.foldlevel = 99 --start unfolded
+
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = {"c", "zig", "tex", "bib", "S", "s", "asm"},
+                callback = function()
+                    vim.treesitter.start()
+                end,
+            })
+        end,
+    },
 
 	{ --Git Diffs in file editor
 		"lewis6991/gitsigns.nvim",
